@@ -1,5 +1,7 @@
-numpy>=1.24
-pandas>=2.0
-matplotlib>=3.7
-scipy>=1.10
-statsmodels>=0.14
+# Runtime deps, mirroring pyproject.toml floors with major-version caps
+# so a breaking upstream release cannot silently change results.
+numpy>=1.26,<3
+pandas>=2.0,<4
+matplotlib>=3.8,<4
+scipy>=1.10,<2
+statsmodels>=0.14,<1
