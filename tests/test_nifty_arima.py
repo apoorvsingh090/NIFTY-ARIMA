@@ -54,6 +54,16 @@ def test_load_intraday_builds_sorted_datetime_index(raw_file):
     assert df.index.name == "timestamp"
 
 
+def test_load_intraday_rejects_nonnumeric_close(tmp_path):
+    path = tmp_path / "bad.txt"
+    rows = [[0, 20210104, 915, 100, 101, 99, "abc", 0, 0],
+            [1, 20210104, 916, 100, 101, 99, 100.0, 0, 0]]
+    pd.DataFrame(rows).to_csv(path, header=False, index=False)
+
+    with pytest.raises(ValueError, match="NaN/inf"):
+        na.load_intraday(path)
+
+
 def test_load_intraday_rejects_unexpected_shape(tmp_path):
     path = tmp_path / "bad.txt"
     pd.DataFrame(np.zeros((5, 6))).to_csv(path, header=False, index=False)

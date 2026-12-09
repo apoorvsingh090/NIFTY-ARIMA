@@ -90,6 +90,10 @@ def load_intraday(path: str) -> pd.DataFrame:
     raw.columns = ["date", "time", "open", "high", "low", "close"]
 
     df = raw[["open", "high", "low", "close"]].copy()
+    # Coerce first: stray non-numeric cells must surface as the documented
+    # ValueError below, not a TypeError from np.isfinite on object dtype.
+    for col in df.columns:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
     df.index = _to_datetime(raw["date"], raw["time"])
     df.index.name = "timestamp"
     df = df.sort_index()
